@@ -229,7 +229,6 @@ class PostsTest < ActionDispatch::IntegrationTest
     end
 
     test 'PATCH :update responds with 400 when sending unknown properties' do
-      skip('Need solution for `additionalProperties: false` on request bodies')
       with_basic_authentication do |username, password|
         post = create(:post)
         authenticated_patch "/posts/#{post.id}", { post: { bogus: 'value' } }, basic: { username:, password: }

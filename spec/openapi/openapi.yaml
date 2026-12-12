@@ -70,6 +70,8 @@ paths:
                   $ref: '#/components/schemas/PostCreate'
               required:
                 - post
+              additionalProperties:
+                not: {}
   /posts/{id}:
     get:
       operationId: post-fetch
@@ -148,6 +150,8 @@ paths:
                   $ref: '#/components/schemas/PostUpdate'
               required:
                 - post
+              additionalProperties:
+                not: {}
     delete:
       operationId: post-destroy
       description: Destroy existing post
@@ -252,6 +256,8 @@ components:
       properties:
         message:
           type: string
+      additionalProperties:
+        not: {}
     ID:
       type: integer
       format: int32
@@ -273,6 +279,8 @@ components:
           type: string
           format: date-time
           nullable: true
+      additionalProperties:
+        not: {}
     PostCreate:
       type: object
       required:
@@ -283,6 +291,8 @@ components:
           type: string
         body:
           type: string
+      additionalProperties:
+        not: {}
     PostUpdate:
       type: object
       properties:
@@ -290,6 +300,8 @@ components:
           type: string
         body:
           type: string
+      additionalProperties:
+        not: {}
     Posts:
       type: object
       required:
@@ -303,6 +315,8 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Post'
+      additionalProperties:
+        not: {}
   securitySchemes:
     BasicAuth:
       type: http
