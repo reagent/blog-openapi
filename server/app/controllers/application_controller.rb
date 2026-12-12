@@ -7,21 +7,21 @@ class ApplicationController < ActionController::API
 
   def handle_invalid_credentials
     render(
-      json: { message: 'You are not authorized to perform this action' },
+      json: {message: "You are not authorized to perform this action"},
       status: :unauthorized
     )
   end
 
   def handle_record_invalid(exception)
     render(
-      json: { message: exception.message },
+      json: {message: exception.message},
       status: :unprocessable_entity
     )
   end
 
   def handle_record_not_found(exception)
     render(
-      json: { message: "Couldn't find #{exception.model} with 'id'=#{exception.id}" },
+      json: {message: "Couldn't find #{exception.model} with 'id'=#{exception.id}"},
       status: :not_found
     )
   end
@@ -29,7 +29,7 @@ class ApplicationController < ActionController::API
   def authenticated?
     @is_authenticated ||= begin
       header = AuthHeader.new(
-        request.headers['Authorization'],
+        request.headers["Authorization"],
         Rails.configuration.x.auth
       )
 

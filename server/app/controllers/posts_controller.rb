@@ -48,7 +48,7 @@ class PostsController < ApplicationController
     return if authenticated?
 
     render(
-      json: { message: 'You are not authorized to perform this action' },
+      json: {message: "You are not authorized to perform this action"},
       status: :unauthorized
     )
   end
