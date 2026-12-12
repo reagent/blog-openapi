@@ -43,5 +43,5 @@ group :development do
   # gem "spring"
 end
 
-gem 'committee', '~> 5.1'
+gem 'committee', '5.7.0'
 gem 'dotenv-rails', '~> 3.0'

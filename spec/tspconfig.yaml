@@ -3,3 +3,4 @@ emit:
 options:
   "@typespec/openapi3":
     emitter-output-dir: "{project-root}/openapi"
+    seal-object-schemas: true
