@@ -1,7 +1,7 @@
 class AuthHeader
   class InvalidCredentialTypeError < StandardError
     def initialize
-      super('Unrecognized authorization credentials, allowed values are `Basic` or `Bearer`')
+      super("Unrecognized authorization credentials, allowed values are `Basic` or `Bearer`")
     end
   end
 
@@ -13,14 +13,14 @@ class AuthHeader
   def authenticated?
     return false unless @value.present?
 
-    pattern = /^(?<type>Basic|Bearer)\s+(?<value>(.+))$/
+    pattern = /^(?<type>Basic|Bearer)\s+(?<value>.+)$/
     matches = @value.match(pattern)
 
     raise InvalidCredentialTypeError unless matches
 
-    type, value = matches.named_captures.values_at('type', 'value')
+    type, value = matches.named_captures.values_at("type", "value")
 
-    if type == 'Bearer'
+    if type == "Bearer"
       authenticate_as_bearer_token(value)
     else
       authenticate_as_basic(value)
@@ -30,7 +30,7 @@ class AuthHeader
   private
 
   def authenticate_as_basic(value)
-    username, password = Base64.strict_decode64(value).split(':')
+    username, password = Base64.strict_decode64(value).split(":")
     username == @credentials.basic.username && password == @credentials.basic.password
   end
 

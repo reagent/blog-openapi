@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :post do
-    title { 'title' }
-    body { 'body' }
+    title { "title" }
+    body { "body" }
   end
 
   trait :published do
