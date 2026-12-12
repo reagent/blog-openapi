@@ -59,5 +59,8 @@ jobs:
           working-directory: server
           bundler-cache: true
 
+      - name: Lint
+        run: bundle exec standardrb
+
       - name: Run tests
         run: bin/rails db:test:prepare test
